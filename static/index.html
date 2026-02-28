@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inkwell — Notes</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/9.1.6/marked.min.js"></script>
+</head>
+<body>
+
+  <!-- ══════════════════════════════
+       LEFT SIDEBAR
+  ══════════════════════════════ -->
+  <aside id="sidebar">
+
+    <div class="brand">
+      <div class="brand-row">
+        <div class="brand-gem">✦</div>
+        <span class="brand-name">Inkwell</span>
+      </div>
+      <div class="brand-tag">markdown · personal notes</div>
+    </div>
+
+    <div class="sidebar-top">
+      <button id="btn-new" onclick="showNewNoteModal()">
+        <span>+</span> New Note
+      </button>
+    </div>
+
+    <div class="search-wrap">
+      <span class="search-icon">⌕</span>
+      <input type="text"
+             placeholder="Search notes…"
+             oninput="onSearch(this.value)"
+             id="search-input"
+             autocomplete="off">
+    </div>
+
+    <div class="list-label">All Notes</div>
+
+    <div id="notes-list">
+      <p class="notes-empty">Loading…</p>
+    </div>
+
+    <div class="sidebar-footer">
+      <span><span id="note-count">0</span> notes</span>
+      <span>inkwell v1.0</span>
+    </div>
+
+  </aside>
+
+
+  <!-- ══════════════════════════════
+       CENTER EDITOR
+  ══════════════════════════════ -->
+  <main id="editor-panel">
+
+    <div class="editor-bar">
+      <input type="text"
+             id="title-input"
+             placeholder="Note title…"
+             oninput="onTitleInput()"
+             autocomplete="off">
+
+      <div class="save-dot" id="save-dot" title="Saving…"></div>
+
+      <div class="mode-switcher">
+        <button class="mode-btn active" id="btn-edit"    onclick="setMode('edit')">Edit</button>
+        <button class="mode-btn"        id="btn-preview" onclick="setMode('preview')">Preview</button>
+        <button class="mode-btn"        id="btn-split"   onclick="setMode('split')">Split</button>
+      </div>
+    </div>
+
+    <div class="workspace">
+
+      <!-- shown when no note is open -->
+      <div id="empty-state">
+        <div class="empty-icon">✦</div>
+        <div class="empty-title">Nothing open</div>
+        <div class="empty-sub">Select a note or press Ctrl + N to create one</div>
+      </div>
+
+      <!-- markdown editor -->
+      <textarea
+        id="md-editor"
+        spellcheck="false"
+        placeholder="Start writing in Markdown…
+
+# Heading 1
+## Heading 2
+
+**bold**, *italic*, \`inline code\`
+
+- bullet list
+- another item
+
+\`\`\`python
+print('Hello, Inkwell!')
+\`\`\`"
+        oninput="onEditorInput()"
+        onscroll="onEditorScroll()"
+      ></textarea>
+
+      <!-- rendered preview -->
+      <div id="preview-pane"></div>
+
+    </div>
+  </main>
+
+
+  <!-- ══════════════════════════════
+       RIGHT INDEX
+  ══════════════════════════════ -->
+  <aside id="index-panel">
+
+    <div class="index-header">
+      <span class="index-label">Page Index</span>
+      <div class="index-gem"></div>
+    </div>
+
+    <div id="toc">
+      <p class="toc-empty">Open a note to see its outline…</p>
+    </div>
+
+    <div class="stats-panel" id="stats-panel">
+      <div class="stats-label">Document Stats</div>
+      <div class="stat-row">
+        <span class="stat-key">Words</span>
+        <span class="stat-val" id="st-words">0</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-key">Lines</span>
+        <span class="stat-val" id="st-lines">0</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-key">Characters</span>
+        <span class="stat-val" id="st-chars">0</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="st-bar"></div>
+      </div>
+    </div>
+
+  </aside>
+
+
+  <!-- ══════════════════════════════
+       NEW NOTE MODAL
+  ══════════════════════════════ -->
+  <div id="modal-overlay" onclick="if(event.target===this)closeModal()">
+    <div id="modal">
+      <div class="modal-title">✦ Create New Note</div>
+      <input type="text"
+             id="modal-input"
+             placeholder="Note title…"
+             autocomplete="off">
+      <div class="modal-actions">
+        <button class="modal-btn cancel" onclick="closeModal()">Cancel</button>
+        <button class="modal-btn primary" onclick="createNote()">Create</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Toast -->
+  <div id="toast"></div>
+
+
+  <script src="/static/main.js"></script>
+</body>
+</html>
